@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STRATA CHESS</title>
+  <meta name="description" content="Strata Chess: a browser-based 3-D strategy game across three suspended planes.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app" aria-label="STRATA CHESS game">
+    <canvas id="scene" aria-label="Interactive 3-D Strata Chess board"></canvas>
+    <section id="errorPanel" class="overlay-card hidden" role="alert"></section>
+
+    <div id="ui" class="ui-shell">
+      <header class="brand" aria-label="Game title">
+        <h1>STRATA CHESS</h1>
+        <p>A game across three planes</p>
+      </header>
+
+      <section class="status" aria-live="polite">
+        <strong id="activePlayer">Ivory to move</strong>
+        <span id="turnNumber">Turn 1</span>
+        <span id="lastMove">Last move: Opening formation</span>
+      </section>
+
+      <nav class="controls" aria-label="Game controls">
+        <button id="undoBtn" aria-label="Undo the most recent move" title="Undo">↶ Undo</button>
+        <button id="resetBtn" aria-label="Reset the game" title="Reset">Reset</button>
+        <button id="homeBtn" aria-label="Restore the original camera view" title="Home View">Home View</button>
+        <button id="focusBtn" aria-label="Focus camera on selected piece" title="Focus Selected">Focus Selected</button>
+        <button id="rotateBtn" aria-label="Toggle automatic camera rotation" title="Auto-Rotate" aria-pressed="false">Auto-Rotate</button>
+        <button id="soundBtn" aria-label="Toggle sound effects" title="Sound" aria-pressed="false">Sound Off</button>
+        <button id="hideUiBtn" aria-label="Hide interface for cinematic view" title="Hide UI">Hide UI</button>
+      </nav>
+
+      <aside id="piecePanel" class="piece-panel hidden" aria-live="polite">
+        <h2 id="pieceName">Selected piece</h2>
+        <p id="pieceMeta"></p>
+        <p id="pieceRule"></p>
+      </aside>
+
+      <aside id="rulesPanel" class="rules-panel collapsed">
+        <button id="rulesToggle" aria-label="Open or close How to Play panel" aria-expanded="false">How to Play</button>
+        <div class="rules-content">
+          <h2>How to Play</h2>
+          <ul>
+            <li>Capture the enemy Sovereign to win immediately.</li>
+            <li>Select a piece to reveal legal moves and captures.</li>
+            <li>The boards are Crown, Drift, and Forge.</li>
+            <li>Bastions control straight axes.</li>
+            <li>Oracles move along spatial diagonals.</li>
+            <li>Lancers leap through the grid.</li>
+            <li>Wardens advance toward Drift.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <button id="restoreUiBtn" class="restore-ui hidden" aria-label="Restore interface">Show UI</button>
+
+    <section id="introOverlay" class="modal" aria-modal="true" role="dialog" aria-labelledby="introTitle">
+      <div class="overlay-card intro-card">
+        <p class="eyebrow">A game across three planes</p>
+        <h2 id="introTitle">STRATA CHESS</h2>
+        <p>Command twelve pieces across three suspended planes.</p>
+        <div class="button-row">
+          <button id="exploreBtn" aria-label="Explore the board">Explore Board</button>
+          <button id="showRulesBtn" aria-label="Show rules">Show Rules</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="victoryOverlay" class="modal hidden" aria-modal="true" role="dialog" aria-labelledby="victoryTitle">
+      <div class="overlay-card victory-card">
+        <p class="eyebrow">Victory</p>
+        <h2 id="victoryTitle">Ivory controls the Strata</h2>
+        <div class="button-row">
+          <button id="replayBtn" aria-label="Replay from the beginning">Replay</button>
+          <button id="reviewBtn" aria-label="Review final position">Review Final Position</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="hoverLabel" class="hover-label hidden" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    window.reportStrataScriptError = function reportStrataScriptError(asset) {
+      var panel = document.getElementById('errorPanel');
+      if (panel) {
+        panel.textContent = asset + ' failed to load. The 3-D board needs the Three.js CDN scripts to be available.';
+        panel.classList.remove('hidden');
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onerror="reportStrataScriptError('Three.js')"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" onerror="reportStrataScriptError('OrbitControls')"></script>
+  <script src="./game.js" onerror="reportStrataScriptError('Strata Chess game script')"></script>
+</body>
+</html>
