@@ -85,8 +85,17 @@
     <div id="hoverLabel" class="hover-label hidden" aria-hidden="true"></div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="./game.js"></script>
+  <script>
+    window.reportStrataScriptError = function reportStrataScriptError(asset) {
+      var panel = document.getElementById('errorPanel');
+      if (panel) {
+        panel.textContent = asset + ' failed to load. The 3-D board needs the Three.js CDN scripts to be available.';
+        panel.classList.remove('hidden');
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onerror="reportStrataScriptError('Three.js')"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" onerror="reportStrataScriptError('OrbitControls')"></script>
+  <script src="./game.js" onerror="reportStrataScriptError('Strata Chess game script')"></script>
 </body>
 </html>
